@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+  <title>Document</title>
+</head>
+<style>
+  *,
+  *:before,
+  *:after {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  input[type="checkbox"] {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #555555;
+    background-clip: content-box;
+    padding: 5px;
+  }
+
+  input[type="checkbox"]:checked {
+    background-color: #555555;
+  }
+
+  .box-pere {
+    margin-top: 50px;
+    height: 600px;
+    width: 100%;
+    background-color: bisque;
+  }
+
+  .box-in {
+    height: 100px;
+    width: 100px;
+    background-color: blueviolet;
+  }
+
+  .box-pere1 {
+    display: grid;
+    background-color: bisque;
+    grid-template-rows: 1fr;
+    grid-template-columns: 1fr;
+    place-items: center;
+    height: 100vh;
+  }
+
+  .box-pere2 {
+    background-color: bisque;
+    height: 100vh;
+  }
+
+  .box-in1,
+  .box-in2 {
+    background-color: #4caf50;
+    width: 100px;
+    height: 100px;
+  }
+
+  /* Hide the default checkbox */
+  .custom-checkbox input[type="checkbox"] {
+    display: none;
+  }
+
+  /* Style the checkmark */
+  .custom-checkbox .checkmark {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    background-color: #eee;
+    border-radius: 4px;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .box-make .kharu {
+    display: inline-block;
+    height: 30px;
+    width: 30px;
+    border-radius: 10px;
+    position: relative;
+    background-color: #ff5722;
+    transition: all 0.5s ease-in-out;
+    cursor: pointer;
+  }
+
+  .box-make input:checked+.kharu {
+    background-color: #4caf50;
+    animation: check-in 1.5s ease-in-out forwards;
+  }
+
+  .kharu::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 18px;
+    border: solid rgb(255, 255, 255);
+    top: 2px;
+    left: 10px;
+    transform: rotate(45deg) scale(1);
+    border-width: 0 2px 2px 0;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out 1s;
+  }
+
+  /* Animate background color, scale, and rotation */
+  .custom-checkbox input:checked+.checkmark {
+    background-color: #4caf50;
+    animation: longAnimation 1.5s ease forwards;
+  }
+
+  /* Checkmark styling */
+  .custom-checkbox .checkmark::after {
+    content: "";
+    position: absolute;
+    left: 42%;
+    top: 7px;
+    width: 6px;
+    height: 12px;
+    border: solid white;
+    border-width: 0px 2px 2px 0px;
+    transform: rotate(0deg) scale(0);
+    opacity: 1;
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out 1s;
+  }
+
+  /* Show the checkmark after the box finishes animating */
+  .custom-checkbox input:checked+.checkmark::after {
+    opacity: 1;
+    transform: rotate(45deg) scale(1);
+  }
+
+  .box-make input:checked+.kharu::after {
+    opacity: 1;
+    transform: rotate(45deg) scale(1);
+  }
+
+  @keyframes check-in {
+    0% {
+      transform: scale(1.5);
+      background-color: #e70505;
+    }
+
+    25% {
+      transform: scale(1) rotate(45deg);
+
+      background-color: #052fe7;
+    }
+
+    50% {
+      transform: scale(1.5);
+      background-color: #05e7d4;
+    }
+
+    75% {
+      transform: scale(1)rotate(360deg);
+      background-color: #e7e305;
+    }
+
+    100% {
+      transform: scale(1) rotate(-0deg);
+      background-color: #05e736;
+    }
+  }
+
+  @keyframes longAnimation {
+    0% {
+      transform: scale(1);
+      background-color: #e70505;
+    }
+
+    25% {
+      transform: scale(1.2) rotate(45deg);
+      background-color: #ff9800;
+    }
+
+    50% {
+      transform: scale(1.2) rotate(-360deg);
+      background-color: #ff5722;
+    }
+
+    75% {
+      transform: scale(1.1) rotate(0deg);
+      background-color: #28b5ce;
+
+    }
+
+    100% {
+      transform: scale(1);
+      background-color: #4caf50;
+    }
+  }
+
+  .box-test {
+
+    width: 50px;
+    height: 100px;
+    border: solid rgb(0, 0, 0);
+    border-width: 0px 4px 4px 0px;
+    transform: rotate(45deg);
+    margin: 0 auto;
+  }
+
+  .box-make input {
+    display: none;
+  }
+
+  .box-pere2 {
+    background-color: bisque;
+    height: 100vh;
+    display: table;
+    width: 100vw;
+    /* Optional: to center horizontally within the viewport */
+  }
+
+  .box-table {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: center;
+  }
+
+  .box-in2 {
+    background-color: #4caf50;
+    width: 100px;
+    height: 100px;
+    display: inline-block;
+  }
+
+  .benar {
+    height: 100vh;
+    position: relative;
+    transition: all 0.5s ease-in-out;
+    background-color: #e9e9e9;
+  }
+
+  .product {
+    /* background-color: red; */
+    position: absolute;
+    height: 500px;
+    width: 500px;
+    left: 50%;
+    top: 10%;
+    bottom: 50%;
+    z-index: 1;
+    transition: all 0.5s ease-in-out;
+    --left: 0px;
+    transform: translateX(-50%);
+  }
+
+  .product:hover {
+    top: 0;
+    transition: all 0.5s ease-in-out;
+    --left: -570px;
+    transform: translate(50px -40px);
+  }
+
+  .soda {
+    transition: all 0.5s ease-in-out;
+    background: url(img/back-postar.jpg) var(--left) 0px,
+      url(img/can2.png);
+    background-size: auto 100%;
+    aspect-ratio: 2/4;
+    mask-image: url(img/can2.png);
+    mask-size: 100% auto;
+    z-index: 9;
+    background-blend-mode: multiply;
+    width: 280px;
+    height: 97%;
+  }
+
+  /* Hide the native select */
+  .hidden-select {
+    display: none;
+  }
+
+  .custom-dropdown {
+    position: relative;
+    display: inline-block;
+    max-width: 200px;
+  }
+
+  .dropdown-btn {
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    padding: 10px;
+    font-size: 16px;
+    color: #333;
+    border-radius: 4px;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .dropdown-options {
+    display: none;
+    position: absolute;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+    width: 100%;
+    z-index: 1;
+  }
+
+  .dropdown-option {
+    padding: 10px;
+    cursor: pointer;
+  }
+
+  .dropdown-option:hover {
+    background-color: #ddd;
+  }
+
+  .custom-dropdown.active .dropdown-options {
+    display: block;
+  }
+
+  body {
+    margin: 0;
+    font-family: Raleway;
+    font-size: 21px;
+    text-align: center;
+    background: hsl(0, 0%, 96%);
+  }
+
+  .title {
+    margin-bottom: 10px;
+  }
+
+  .sub-title {
+    color: gray;
+    font-size: 16px;
+    margin-top: 0;
+  }
+
+  .photo {
+    display: block;
+    margin: 30vh auto;
+    box-shadow: 0px 10px 40px rgba(0, 0, 0, .3);
+    background: #eee;
+    border: solid 40px #FFF;
+    opacity: 0;
+    transition: opacity .35s linear;
+  }
+
+  .photo[data-scroll="in"] {
+    opacity: 1;
+    transition-duration: 1s;
+  }
+</style>
+
+<body>
+  <div class="benar">
+    <div class="product">
+      <div class="soda"></div>
+    </div>
+  </div>
+  <div class="contain">
+    <div class="box-animation">
+    </div>
+  </div>
+</body>
+
+</html>
